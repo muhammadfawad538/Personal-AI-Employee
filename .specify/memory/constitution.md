@@ -1,55 +1,94 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: N/A → 1.0.0
+Added sections: All sections (new constitution)
+Removed sections: N/A
+Modified principles: N/A
+Templates requiring updates: ⚠ pending - .specify/templates/plan-template.md, .specify/templates/spec-template.md, .specify/templates/tasks-template.md
+Follow-up TODOs: None
+-->
+# Personal AI Employee (Digital FTE) Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Local-First by Default
+All sensitive data must remain local whenever possible. Obsidian Markdown files are the system of record and long-term memory. This ensures privacy and control over personal and business information.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Autonomy with Accountability
+The AI is allowed to reason and plan independently, but humans remain fully accountable for final outcomes. The system must operate autonomously while maintaining clear accountability chains.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Human-in-the-Loop is Mandatory for Risk
+Payments, new contacts, legal, financial, and irreversible actions always require explicit human approval. Critical decisions must involve human oversight to prevent unintended consequences.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Agents Work via Files, Not Promises
+State is real only when written to disk. Completion is proven by file movement (/Needs_Action → /Done), not by text claims. This ensures reliable state tracking and auditability.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Skills Over Prompts
+All AI functionality must be implemented as reusable Agent Skills, not one-off prompts. This promotes maintainability, testability, and consistent behavior across the system.
 
-### [PRINCIPLE_6_NAME]
+### Perception → Reasoning → Action Architecture
+The system follows a clear architecture pattern: Watchers perceive events, Claude Code reasons and plans, MCP servers perform actions. Each layer must be independently testable and maintain clear separation of concerns.
 
+### Watchers Wake the Agent
+The AI never waits for user input. Lightweight watcher scripts trigger work by creating files. This enables proactive operation without requiring manual initiation.
 
-[PRINCIPLE__DESCRIPTION]
+### Single Source of Truth
+The Obsidian vault is the authoritative system. No hidden state outside logs, plans, and markdown files. This ensures consistency and provides a clear audit trail.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Safety & Control Rules
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Approval Before Action
+If approval is required, the AI must stop and wait. No retries, no workarounds, no silent execution. The system must respect permission boundaries and escalate to humans when needed.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Dry-Run First
+Every action system must support a dry-run mode during development. This prevents unintended consequences during testing and development phases.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Permission Boundaries Are Hard Limits
+If an action is outside defined permissions, the AI must escalate to the human. The system must not attempt to bypass security constraints or work around safety measures.
+
+### Never Store Secrets in the Vault
+Credentials, tokens, and sessions must never be written to Obsidian or synced. This prevents exposure of sensitive information through the file-based workflow system.
+
+## Reliability & Persistence
+
+### Ralph Wiggum Loop for Multi-Step Tasks
+The agent must continue working until the task is completed or safely blocked. This ensures persistent operation toward goal completion.
+
+### Failure Is Expected
+Errors must be logged, surfaced, and recoverable. The system must handle failures gracefully and provide clear recovery paths.
+
+### Graceful Degradation
+If an integration fails, the system queues work instead of crashing. This maintains system stability when individual components experience issues.
+
+## Transparency & Auditing
+
+### Everything Is Logged
+Every action must generate an audit log entry. Complete transparency is maintained for all system activities.
+
+### Explainability Over Cleverness
+Plans, decisions, and outcomes must be readable by a human. The system prioritizes clarity and understandability over sophisticated but opaque approaches.
+
+### CEO-Readable Output
+Briefings and summaries must be written for non-technical stakeholders. Output must be accessible to business decision makers.
+
+## Ethical Boundaries
+
+### Prohibited Autonomous Actions
+The AI must not autonomously act in emotional or sensitive conversations, legal decisions or contract signing, medical or health-related actions, or large or unusual financial transactions. Humans must remain responsible at all times.
+
+## Definition of Success
+
+### Successful Digital FTE Characteristics
+A successful Digital FTE works continuously without supervision, produces clear plans and logs, requires minimal human intervention, saves time, money, and cognitive load, and feels like hiring a competent employee, not using software.
+
+## Non-Negotiables
+
+### Technology Stack Requirements
+Claude Code is the primary reasoning engine, Obsidian is the memory and dashboard, file-based workflows are mandatory, and human approval cannot be bypassed. These core components form the foundation of the system.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Compliance and Amendment Process
+This constitution supersedes all other development practices. Any changes to these principles require formal documentation and approval. All project work must verify compliance with these principles. Development teams must follow the guidance provided in this constitution for all implementation decisions.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-24 | **Last Amended**: 2026-01-24

@@ -1,0 +1,20 @@
+{
+  "vault_path": "./vault",
+  "watchers": {
+    "filesystem": {
+      "enabled": true,
+      "monitored_folder": "./watched_files",
+      "check_interval": 30,
+      "recursive": false
+    }
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/digitalfte.log",
+    "console": true
+  },
+  "security": {
+    "secrets_location": "environment_variables",
+    "vault_encryption": false
+  }
+}

@@ -1,0 +1,65 @@
+# Credentials and tokens
+credentials.json
+token.pickle
+*.pkl
+*.pickle
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Vault files with sensitive data
+vault/Approval_Queue/
+vault/Done/FILE_*_EMAIL_*.md
+vault/Needs_Action/EMAIL_*.md
+vault/Plans/Plan_*_EMAIL_*.md
+
+# System files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.env/
+
+# Build outputs
+build/
+dist/
+*.egg-info/
+node_modules/
+
+# Local configuration
+config.local.json
+settings.local.json

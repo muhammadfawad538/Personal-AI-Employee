@@ -1,0 +1,2 @@
+'Design a hiring process for a new AI engineer. Tasks include role definition, sourcing candidates, 
+screening resumes, conducting interviews, technical evaluation, and final offer negotiation.')"

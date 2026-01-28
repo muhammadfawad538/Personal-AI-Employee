@@ -1,0 +1,2 @@
+Payment request for $500 to       
+  vendor. This involves financial transaction over $100 and requires human approval before proceeding

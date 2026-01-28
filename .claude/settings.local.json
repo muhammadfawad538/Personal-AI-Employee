@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"\nimport shutil\nfrom pathlib import Path\n\n# Clean up the vault\nvault_path = Path\\(''vault''\\)\nfor folder in [''Approval_Queue'', ''Done'', ''Inbox'', ''Needs_Action'', ''Plans'']:\n    folder_path = vault_path / folder\n    if folder_path.exists\\(\\):\n        for file in folder_path.glob\\(''*.md''\\):\n            file.unlink\\(\\)\n        print\\(f''Cleared {folder} folder''\\)\n\n# Clean up watched_files\nwatched_path = Path\\(''watched_files''\\)\nif watched_path.exists\\(\\):\n    for file in watched_path.glob\\(''*.txt''\\):\n        file.unlink\\(\\)\n    print\\(''Cleared watched_files folder''\\)\n\nprint\\(''Vault and watched_files cleaned. Ready for fresh testing.''\\)\n\")"
+    ]
+  }
+}
