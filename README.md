@@ -1,4 +1,4 @@
-# Personal AI Employee (Digital FTE) - Bronze Tier
+# Personal AI Employee (Digital FTE) - Bronze & Silver Tier Implementation
 
 This project implements a Personal AI Employee system following the perception → reasoning → action architecture using file-based workflows with Obsidian as the memory system.
 
