@@ -1,6 +1,25 @@
-# Personal AI Employee (Digital FTE) - Bronze & Silver Tier Implementation
+# Personal AI Employee (Digital FTE) - Bronze, Silver & Golden Tier Implementation
 
-This project implements a Personal AI Employee system following the perception → reasoning → action architecture using file-based workflows with Obsidian as the memory system.
+This project implements a Personal AI Employee system following the perception → reasoning → action architecture using file-based workflows with Obsidian as the memory system. The system now includes Bronze, Silver, and Golden Tier features with advanced cross-domain integration capabilities.
+
+## Bronze Tier - File Processing System
+- Automated file monitoring and processing
+- Files placed in `vault/Needs_Action` are automatically processed
+- Processed files are moved to `vault/Done` folder
+- Simple, reliable file-based workflow
+
+## Silver Tier - Enhanced AI Capabilities
+- Multi-channel watchers (File System, Gmail, WhatsApp)
+- Claude Code reasoning loops with Plan.md generation
+- MCP servers for external actions (Email, Social Media)
+- Human-in-the-loop approval workflows
+- Complex task analysis and planning
+
+## Golden Tier - Cross-Domain Integration
+- Advanced querying and analysis across multiple data domains
+- Unified dashboard for insights visualization
+- Data governance and security controls
+- Granular access management
 
 ## Architecture Overview
 
@@ -37,7 +56,39 @@ digitalfte-speckit/
 │   ├── Needs_Action/         # Items requiring processing
 │   └── Done/                 # Completed items
 ├── specs/                    # Feature specifications and plans
-│   └── 1-bronze-tier/        # Bronze tier specifications
+│   ├── 1-bronze-tier/        # Bronze tier specifications
+│   ├── 2-silver-tier/        # Silver tier specifications
+│   └── 1-golden-tier-cross-domain/ # Golden tier cross-domain integration specifications
+├── src/                      # Source code for cross-domain integration
+│   ├── models/               # Data models
+│   ├── services/             # Business logic services
+│   ├── controllers/          # API controllers
+│   ├── middleware/           # Request processing middleware
+│   ├── utils/                # Utility functions
+│   └── types/                # Type definitions
+├── client/                   # Frontend React application
+│   ├── src/
+│   │   ├── components/       # React UI components
+│   │   ├── services/         # API client and services
+│   │   ├── hooks/            # Custom React hooks
+│   │   └── types/            # TypeScript type definitions
+│   └── public/               # Static assets
+├── api/                      # API route definitions
+│   ├── cross-domain/         # Cross-domain query routes
+│   ├── dashboard/            # Dashboard routes
+│   └── governance/           # Governance and access control routes
+├── config/                   # Configuration files
+│   └── database.ts           # Database configuration
+├── tests/                    # Test files
+│   ├── unit/                 # Unit tests
+│   ├── integration/          # Integration tests
+│   ├── contract/             # API contract tests
+│   └── e2e/                  # End-to-end tests
+├── Dockerfile                # Container configuration
+├── docker-compose.yml        # Multi-container configuration
+├── package.json              # Node.js dependencies and scripts
+├── tsconfig.json             # TypeScript configuration
+├── .env                      # Environment variables
 ├── config.json               # System configuration
 ├── requirements.txt          # Python dependencies
 └── CLAUDE.md                 # Claude Code rules and instructions
@@ -102,6 +153,23 @@ The system works as follows:
 4. Files are moved to `/Done` when completed
 5. Dashboard is updated with metrics
 
+### Important Usage Notes
+
+**To Prevent Duplicates:**
+- Only run ONE instance of `continuous_auto_processor.py` at a time
+- Stop any running processors before starting a new one (Ctrl+C to stop)
+- Don't place files in `watched_files` folder if you don't want continuous processing
+
+**File Requirements:**
+- Only `.md` (Markdown) files are processed by the system
+- Files must have proper frontmatter (YAML headers between `---`)
+- Text files (.txt) will be ignored by the system
+
+**Processing Flow:**
+- Simple tasks → Move to `/Done` folder
+- Complex tasks → Generate Plan in `/Plans` folder
+- Sensitive tasks (payments, contracts, approvals) → Move to `/Approval_Queue` folder
+
 ## Configuration
 
 The system can be configured using `config.json`:
@@ -137,6 +205,45 @@ The system can be configured using `config.json`:
 - **Audit Trail**: Complete logging of all system actions
 - **Extensible Design**: Easy to add new watchers and MCP servers
 - **Safety Controls**: Built-in approval workflows for sensitive operations
+- **Cross-Domain Integration**: Golden Tier enables querying and analyzing data across personal and business domains
+- **Unified Dashboard**: Visualize insights from multiple domains in a single interface
+- **Data Governance**: Enforce security, privacy, and compliance policies across domains
+- **Granular Access Control**: Role-based permissions with approval workflows for sensitive data
+
+## Silver Tier: Enhanced Automation
+
+The Silver Tier implements advanced automation with human oversight capabilities:
+
+- **Plan Generation**: Automatically generates structured Plan.md files for complex tasks that require detailed breakdowns
+- **Approval Workflows**: Creates approval requests for sensitive operations requiring human review
+- **Audit Trail**: Maintains logs of all actions taken by the system
+
+### Running the Auto-Processor
+
+The Silver Tier components are managed by the auto-processor which needs to be run to process files:
+
+1. **Manual Processing**: Run `python simple_auto_processor.py` to process all current files in Needs_Action
+2. **Continuous Monitoring**: Run `python continuous_auto_processor.py` to continuously monitor and process files
+
+### How File Routing Works
+
+Files in the `Needs_Action` folder are automatically processed according to these rules:
+
+1. **Approval Required**: Files containing sensitive operations (payments over thresholds, vendor relationships, legal matters, etc.) are moved to the `Approval_Queue` folder
+2. **Planning Required**: Complex tasks requiring detailed steps are moved to the `Plans` folder with generated Plan.md files
+3. **Simple Tasks**: Simple tasks are processed and moved to the `Done` folder
+4. **Original Files**: All original files from `Needs_Action` are moved to `Done` after processing
+
+### Approval Process
+
+To approve or reject files in the `Approval_Queue` folder:
+
+1. Open the approval request file (named `REQ_YYYYMMDD_HHMMSS_original_filename.md`)
+2. Locate the "Action Required" section at the bottom
+3. To approve: Change `- [ ] Approve` to `- [x] Approve`
+4. To reject: Change `- [ ] Reject` to `- [x] Reject`
+5. To request more info: Change `- [ ] Need more information` to `- [x] Need more information`
+6. Save the file to trigger the system response
 
 ## Security & Privacy
 
